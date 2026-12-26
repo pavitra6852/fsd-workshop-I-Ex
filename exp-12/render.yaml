@@ -1,0 +1,32 @@
+# Render Blueprint for Experiment 12: Student Management System
+# Note: If you deploy exp-12 as its own repository, change rootDir values
+# from "exp-12/backend" -> "backend" and "exp-12/frontend" -> "frontend".
+services:
+  - type: web
+    name: sms-backend
+    runtime: node
+    rootDir: exp-12/backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "5000"
+      - key: MONGODB_URI
+        sync: false
+      - key: CLIENT_ORIGIN
+        sync: false
+
+  - type: web
+    name: sms-frontend
+    runtime: static
+    rootDir: exp-12/frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
