@@ -32,7 +32,3 @@ printjson(dbList.databases.map((item) => item.name));
 // 5. Display collections in studentDB (interactive equivalent: show collections)
 print("\nCollections in studentDB:");
 printjson(db.getCollectionNames());
-
-// 6. Display all documents in the students collection
-print("\nDocuments in students collection:");
-printjson(db.students.find().toArray());
