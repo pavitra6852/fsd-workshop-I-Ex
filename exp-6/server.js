@@ -40,6 +40,3 @@ app.use((req, res) => {
   res.status(404).set("Content-Type", "text/plain; charset=utf-8").send("Page not found");
 });
 
-app.listen(PORT, () => {
-  console.log(`Open http://localhost:${PORT}`);
-});
