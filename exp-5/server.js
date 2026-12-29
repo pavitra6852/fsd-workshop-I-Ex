@@ -120,6 +120,4 @@ const server = http.createServer(async (req, res) => {
   return sendJson(res, 404, { error: "Route not found" });
 });
 
-server.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
-});
+
