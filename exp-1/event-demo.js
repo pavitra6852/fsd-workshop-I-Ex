@@ -1,6 +1,5 @@
 const EventEmitter = require("events");
 
-// Part 1: Custom EventEmitter with "greet" and "exit" events
 const appEmitter = new EventEmitter();
 
 appEmitter.on("greet", (name) => {
@@ -14,7 +13,6 @@ appEmitter.on("exit", (code) => {
 appEmitter.emit("greet", "Student");
 appEmitter.emit("exit", 0);
 
-// Part 2: Simulating a DOM-like button click with two listeners
 const button = new EventEmitter();
 
 button.on("click", () => {
@@ -27,7 +25,6 @@ button.on("click", () => {
 
 button.emit("click");
 
-// Part 3: Event loop execution order demo
 console.log("1. Synchronous start");
 
 process.nextTick(() => {

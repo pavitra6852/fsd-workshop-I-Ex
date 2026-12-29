@@ -10,7 +10,6 @@ const MONGODB_URI = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/studen
 
 app.use(express.json());
 
-// Student schema and model
 const studentSchema = new mongoose.Schema(
   {
     rollNo: {
@@ -40,12 +39,10 @@ const studentSchema = new mongoose.Schema(
 
 const Student = mongoose.model("Student", studentSchema);
 
-// Health / root route
 app.get("/", (req, res) => {
   res.send("Student API is running");
 });
 
-// Create a new student
 app.post("/students", async (req, res) => {
   try {
     const student = await Student.create(req.body);
@@ -61,7 +58,6 @@ app.post("/students", async (req, res) => {
   }
 });
 
-// Get all students
 app.get("/students", async (req, res) => {
   try {
     const students = await Student.find().sort({ createdAt: -1 });
@@ -71,7 +67,6 @@ app.get("/students", async (req, res) => {
   }
 });
 
-// Update a student by ID
 app.put("/students/:id", async (req, res) => {
   try {
     const { id } = req.params;
@@ -100,7 +95,6 @@ app.put("/students/:id", async (req, res) => {
   }
 });
 
-// Delete a student by ID
 app.delete("/students/:id", async (req, res) => {
   try {
     const { id } = req.params;
@@ -119,7 +113,6 @@ app.delete("/students/:id", async (req, res) => {
   }
 });
 
-// Connect to MongoDB first, then start the server
 async function startServer() {
   try {
     await mongoose.connect(MONGODB_URI);

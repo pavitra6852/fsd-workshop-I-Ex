@@ -4,7 +4,6 @@ import Student from "../models/Student.js";
 
 const router = express.Router();
 
-// POST /students - Create a new student
 router.post("/", async (req, res) => {
   try {
     const student = await Student.create(req.body);
@@ -20,7 +19,6 @@ router.post("/", async (req, res) => {
   }
 });
 
-// GET /students - Get all students
 router.get("/", async (req, res) => {
   try {
     const students = await Student.find().sort({ createdAt: -1 });
@@ -30,7 +28,6 @@ router.get("/", async (req, res) => {
   }
 });
 
-// PUT /students/:id - Update a student by ID
 router.put("/:id", async (req, res) => {
   try {
     const { id } = req.params;
@@ -59,7 +56,6 @@ router.put("/:id", async (req, res) => {
   }
 });
 
-// DELETE /students/:id - Delete a student by ID
 router.delete("/:id", async (req, res) => {
   try {
     const { id } = req.params;

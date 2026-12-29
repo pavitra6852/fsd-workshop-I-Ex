@@ -2,16 +2,13 @@ const http = require("http");
 
 const PORT = 3000;
 
-// In-memory student records
 let students = [{ id: 1, name: "Aarav", age: 20 }];
 
-// Helper to send JSON responses
 function sendJson(res, statusCode, data) {
   res.writeHead(statusCode, { "Content-Type": "application/json" });
   res.end(JSON.stringify(data));
 }
 
-// Helper to read and parse JSON request body
 function readRequestBody(req) {
   return new Promise((resolve, reject) => {
     let body = "";
@@ -37,7 +34,6 @@ function readRequestBody(req) {
   });
 }
 
-// Validate student payload
 function validateStudent(data) {
   if (!data || typeof data !== "object" || Array.isArray(data)) {
     return "Request body must be a JSON object";
@@ -59,12 +55,10 @@ const server = http.createServer(async (req, res) => {
   const pathname = url.pathname;
   const method = req.method;
 
-  // GET /students
   if (method === "GET" && pathname === "/students") {
     return sendJson(res, 200, students);
   }
 
-  // POST /students
   if (method === "POST" && pathname === "/students") {
     try {
       const body = await readRequestBody(req);
@@ -85,13 +79,11 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  // Match /students/:id for PUT and DELETE
   const match = pathname.match(/^\/students\/(\d+)$/);
   if (match) {
     const id = Number(match[1]);
     const index = students.findIndex((s) => s.id === id);
 
-    // PUT /students/:id
     if (method === "PUT") {
       try {
         const body = await readRequestBody(req);
@@ -115,7 +107,6 @@ const server = http.createServer(async (req, res) => {
       }
     }
 
-    // DELETE /students/:id
     if (method === "DELETE") {
       if (index === -1) {
         return sendJson(res, 404, { error: "Student not found" });
@@ -126,7 +117,6 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  // Unknown route
   return sendJson(res, 404, { error: "Route not found" });
 });
 

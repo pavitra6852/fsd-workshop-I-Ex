@@ -5,13 +5,11 @@ import { buildSchema } from "graphql";
 const app = express();
 const PORT = 4000;
 
-// Sample in-memory data
 const students = [
   { id: "1", name: "Aarav", age: 20, branch: "CSE" },
   { id: "2", name: "Diya", age: 21, branch: "IT" },
 ];
 
-// GraphQL schema
 const schema = buildSchema(`
   type Student {
     id: ID!
@@ -26,13 +24,11 @@ const schema = buildSchema(`
   }
 `);
 
-// Resolver functions
 const root = {
   students: () => students,
   student: ({ id }) => students.find((s) => s.id === id) || null,
 };
 
-// Mount GraphQL endpoint with GraphiQL enabled
 app.use(
   "/graphql",
   graphqlHTTP({

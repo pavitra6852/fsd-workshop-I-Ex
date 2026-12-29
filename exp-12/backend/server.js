@@ -11,19 +11,14 @@ const PORT = process.env.PORT || 5000;
 const MONGODB_URI = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/studentDB";
 const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || "http://localhost:5173";
 
-// Middleware
 app.use(cors({ origin: CLIENT_ORIGIN }));
 app.use(express.json());
 
-// Health check endpoint
 app.get("/health", (req, res) => {
   res.status(200).json({ status: "ok" });
 });
 
-// Student API routes
-app.use("/api/students", studentRoutes);
 
-// Connect to MongoDB first, then start the server
 async function startServer() {
   try {
     await mongoose.connect(MONGODB_URI);
