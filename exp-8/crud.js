@@ -39,4 +39,7 @@ const deleteResult = db.students.deleteOne({ rollNo: "CSE104" });
 print("\nAfter deleteOne():");
 printjson(deleteResult);
 
-
+print("\nRemaining students:");
+const remainingStudents = db.students.find().toArray();
+printjson(remainingStudents);
+print("Total documents in collection: " + remainingStudents.length);
