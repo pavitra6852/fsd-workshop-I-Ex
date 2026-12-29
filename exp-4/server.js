@@ -38,6 +38,3 @@ app.use(
   })
 );
 
-app.listen(PORT, () => {
-  console.log(`GraphQL server running at http://localhost:${PORT}/graphql`);
-});
