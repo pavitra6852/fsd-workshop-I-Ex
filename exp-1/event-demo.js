@@ -39,4 +39,4 @@ setImmediate(() => {
   console.log("4. setImmediate callback");
 });
 
-console.log("5. Synchronous end");
+
